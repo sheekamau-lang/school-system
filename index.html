@@ -1,44 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Data Collector</title>
-    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
-    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: #f0f2f5; }
-        .container { max-width: 400px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
-        button { padding: 10px 15px; cursor: pointer; border: none; border-radius: 4px; color: white; }
-        .btn-submit { background-color: #28a745; }
-        .btn-clear { background-color: #dc3545; margin-left: 10px; }
-        #output { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 4px; display: none; }
-    </style>
-</head>
-<body>
 
-    <div class="container">
-        <h2>Student Details</h2>
-        <input type="text" id="name" placeholder="Enter Student Name">
-        <input type="number" id="age" placeholder="Enter Age">
-        <input type="text" id="student_class" placeholder="Enter Class">
-        <input type="text" id="adm_no" placeholder="Admission Number">
+
+
+           from pyscript import document, window
+import csv
+import io
+
+# A list to store multiple students
+student_list = []
+
+def process_data(event):
+    name = document.querySelector("#name").value
+    age = document.querySelector("#age").value
+    s_class = document.querySelector("#student_class").value
+    adm = document.querySelector("#adm_no").value
+
+    if name and age:
+        # Save to our internal list
+        student_data = {
+            "Name": name, 
+            "Age": age, 
+            "Class": s_class, 
+            "Adm No": adm
+        }
+        student_list.append(student_data)
+
+        # Update the UI to show the latest entry
+        document.querySelector("#out-name").innerText = f"Last Added: {name}"
+        document.querySelector("#output").style.display = "block"
         
-        <button id="submit-btn" class="btn-submit" py-click="process_data">Submit</button>
-        <button id="clear-btn" class="btn-clear" py-click="clear_fields">Clear</button>
+        # Clear fields for the next entry
+        clear_fields(None)
+        print(f"Total students collected: {len(student_list)}")
 
-        <div id="output">
-            <h3>--- Student Profile ---</h3>
-            <p id="out-name"></p>
-            <p id="out-age"></p>
-            <p id="out-class"></p>
-            <p id="out-adm"></p>
-        </div>
-    </div>
+def clear_fields(event):
+    document.querySelector("#name").value = ""
+    document.querySelector("#age").value = ""
+    document.querySelector("#student_class").value = ""
+    document.querySelector("#adm_no").value = ""
 
-    <section class="pyscript">
-        <script type="py" src="./main.py" config="./pyscript.json"></script>
-    </section>
-</body>
-</html>
+def download_csv(event):
+    if not student_list:
+        window.alert("No data to download!")
+        return
+
+    # Create a CSV in memory
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=["Name", "Age", "Class", "Adm No"])
+    writer.writeheader()
+    writer.writerows(student_list)
+    
+    # Create a download link in the browser
+    content = output.getvalue()
+    blob = window.Blob.new([content], { "type": "text/csv" })
+    url = window.URL.createObjectURL(blob)
+    
+    link = document.createElement("a")
+    link.href = url
+    link.download = "student_records.csv"
+    link.click()
