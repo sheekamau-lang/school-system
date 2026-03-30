@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Collector</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: #f0f2f5; }
+        .container { max-width: 400px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { padding: 10px 15px; cursor: pointer; border: none; border-radius: 4px; color: white; }
+        .btn-submit { background-color: #28a745; }
+        .btn-clear { background-color: #dc3545; margin-left: 10px; }
+        #output { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Details</h2>
+        <input type="text" id="name" placeholder="Enter Student Name">
+        <input type="number" id="age" placeholder="Enter Age">
+        <input type="text" id="student_class" placeholder="Enter Class">
+        <input type="text" id="adm_no" placeholder="Admission Number">
+        
+        <button id="submit-btn" class="btn-submit" py-click="process_data">Submit</button>
+        <button id="clear-btn" class="btn-clear" py-click="clear_fields">Clear</button>
+
+        <div id="output">
+            <h3>--- Student Profile ---</h3>
+            <p id="out-name"></p>
+            <p id="out-age"></p>
+            <p id="out-class"></p>
+            <p id="out-adm"></p>
+        </div>
+    </div>
+
+    <section class="pyscript">
+        <script type="py" src="./main.py" config="./pyscript.json"></script>
+    </section>
+</body>
+</html>
